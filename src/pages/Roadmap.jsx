@@ -156,6 +156,7 @@ const paths = [
     },
     {
         id: 'trader',
+        comingSoon: true,
         title: 'Quant Trader',
         summary: 'Making decisions under uncertainty.',
         stages: traderStages.map((item) => ({
@@ -167,6 +168,7 @@ const paths = [
     },
     {
         id: 'researcher',
+        comingSoon: true,
         title: 'Quant Researcher',
         summary: 'Turning data into evidence-backed models.',
         stages: [
@@ -471,8 +473,10 @@ const Roadmap = () => {
     const articleRef = useRef(null);
     const traderProgress = useTrackProgress('trader');
 
-    // The path and stage live in the URL (?path=trader&stage=3) so a stage can be shared.
-    const activePath = paths.find((path) => path.id === searchParams.get('path')) || paths[0];
+    // The path and stage live in the URL (?path=developer&stage=3) so a stage can be shared.
+    // Paths marked comingSoon are shown in the picker but can't be opened yet.
+    const openPaths = paths.filter((path) => !path.comingSoon);
+    const activePath = openPaths.find((path) => path.id === searchParams.get('path')) || openPaths[0];
     const stageNumber = Number.parseInt(searchParams.get('stage'), 10);
     const activeStage = stageNumber >= 1 && stageNumber <= activePath.stages.length ? stageNumber - 1 : 0;
     const stage = activePath.stages[activeStage];
@@ -498,6 +502,19 @@ const Roadmap = () => {
                 <ul className="grid gap-[24px] lg:grid-cols-3">
                     {paths.map((path) => {
                         const isActive = path.id === activePath.id;
+                        if (path.comingSoon) {
+                            return (
+                                <li key={path.id}>
+                                    <div aria-disabled="true" className="block h-full w-full bg-pad p-[24px] text-left shadow-[inset_0_0_0_1.5px_var(--color-rule)]">
+                                        <span className="flex flex-wrap items-baseline gap-x-[12px]">
+                                            <span className="text-[24px] leading-[32px] font-bold tracking-[-0.03em] text-pencil">{path.title}</span>
+                                            <span className="font-hand text-[18px] leading-[24px] text-redpen">coming soon</span>
+                                        </span>
+                                        <span className="mt-[12px] block text-[16px] leading-[26px] text-pencil">{path.summary}</span>
+                                    </div>
+                                </li>
+                            );
+                        }
                         return (
                             <li key={path.id}>
                                 <button
