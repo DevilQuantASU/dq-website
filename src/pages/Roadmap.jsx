@@ -23,6 +23,7 @@ const paths = [
                 ],
                 learn: ['Read 5 to 10 quant developer postings and write down the languages and duties that keep coming up', 'Compare how different firms title and scope the same kind of work', 'Pick a lane to start with. You\'ll still borrow skills from the other two'],
                 outcome: 'You can look at a posting and tell which lane it leans toward, and you know which lane you want to start with and why.',
+                alongside: 'Recruiting starts earlier than most people expect. Summer internship applications often open many months ahead, sometimes the fall before. Look at the careers pages of a few firms you like now, and plan to apply every year, including your first. An early rejection still tells you what to work on.',
                 resources: [
                     { label: 'What quant finance covers', href: '/resources?guide=getting-started-with-quant', kind: 'DevilQuant guide' },
                     { label: 'Landing a quant internship', href: '/resources?guide=landing-a-quant-internship', kind: 'DevilQuant guide' },
@@ -34,11 +35,12 @@ const paths = [
                 description: 'Don\'t try to learn Python and C++ at the same time. Pick the one that fits your lane and get really good at it, past the syntax and into how it actually works. You\'ll pick up the other one later. Most experienced quant devs end up using both.',
                 learn: [
                     'Python: the data model, iterators and generators, typing, packaging, profiling, and NumPy/pandas fundamentals',
-                    'C++: modern C++ (17/20), ownership and RAII, the STL and its complexity guarantees, CMake builds, debugging with sanitizers',
-                    'Algorithms, data structures, and complexity in your chosen language',
-                    'Effective C++: some of it predates modern C++, so read it with that in mind. The core ideas still hold up',
+                    'C++: modern C++ (17/20), ownership and RAII, move semantics, templates, the STL and its complexity guarantees, CMake builds, and debugging with sanitizers',
+                    'What things cost in C++: virtual calls, heap allocations, copies, and cache misses, and how to keep them off a hot path. This matters most for the low-latency lane',
+                    'Data structures and algorithms in your language, to the point where LeetCode mediums feel comfortable. This is what most coding interviews are built on',
                 ],
                 outcome: 'You can build, test, and ship a small program with a few files in your language, and explain how it uses memory and where it\'s slow.',
+                alongside: 'Start algorithm practice now, a few problems a week. It adds up, and it beats cramming the month before interviews.',
                 courses: [
                     { code: 'CSE 110', name: 'Principles of Programming', note: 'Programming basics. Start here for either language.' },
                     { code: 'CSE 310', name: 'Data Structures and Algorithms', note: 'Algorithms and complexity. Most coding interviews build on this.' },
@@ -47,17 +49,36 @@ const paths = [
                 resources: [
                     { label: 'Fluent Python', href: 'https://www.oreilly.com/library/view/fluent-python-2nd/9781492056348/', kind: 'Python book' },
                     { label: 'NumPy user guide', href: 'https://numpy.org/doc/stable/user/index.html', kind: 'Python docs' },
-                    { label: 'Python for Finance', href: 'https://www.amazon.com/dp/1491945281', kind: 'Python book, recommended by Citadel' },
+                    { label: 'Python for Finance', href: 'https://www.amazon.com/dp/1491945281', kind: 'Python book, on a Citadel Securities reading list' },
                     { label: 'learncpp.com', href: 'https://www.learncpp.com/', kind: 'C++ tutorial' },
                     { label: 'A Tour of C++', href: 'https://www.stroustrup.com/tour2.html', kind: 'C++ book' },
-                    { label: 'Effective C++', href: 'https://www.oreilly.com/library/view/effective-c-3rd/0321334876/', kind: 'C++ book' },
-                    { label: 'Daily C++ Interview', href: 'https://www.amazon.com/Daily-Interview-yourself-interview-question-ebook/dp/B0C31ZD7XP/', kind: 'C++ book' },
+                    { label: 'Effective C++', href: 'https://www.oreilly.com/library/view/effective-c-3rd/0321334876/', kind: 'C++ book. Some of it predates modern C++, but the core ideas still hold up' },
+                ],
+            },
+            {
+                title: 'Markets for engineers',
+                type: 'Core',
+                description: 'You don\'t need to price exotic derivatives to get a quant dev offer, but you do need to understand what your code is touching. This stage is the market knowledge that keeps showing up in quant dev postings and interviews: how an order book works, what market data looks like, and what happens to an order between sending it and getting filled. Designing or building an order book is a common interview topic, and plenty of postings ask for experience with market data or exchange connections. Keep this stage short. It\'s here so the rest of the path makes sense, not so you can trade.',
+                learn: [
+                    'How a limit order book works: bids, asks, the spread, and how orders match by price and then by time',
+                    'Order types (limit, market, cancel, modify) and the life of an order from send to fill to position',
+                    'What market data looks like: top of book versus full depth, and how an exchange feed like Nasdaq ITCH encodes add, execute, and cancel messages',
+                    'Enough vocabulary to follow the desk: stocks, futures, and what a call and a put are. Pricing theory is optional',
+                    'Basic probability and expected value, at the level of interview brain teasers',
+                ],
+                outcome: 'You can explain how an order book matches a trade, sketch the classes for one, and read an exchange feed spec without getting lost.',
+                alongside: 'Start a small project now, even a toy order book in your language. You\'ll grow it into a real project in the Build projects stage.',
+                resources: [
+                    { label: 'Nasdaq TotalView-ITCH 5.0 specification', href: 'https://www.nasdaqtrader.com/content/technicalsupport/specifications/dataproducts/NQTVITCHspecification.pdf', kind: 'Exchange feed spec, free PDF. A real market data format to parse' },
+                    { label: 'CME Group: Introduction to Futures', href: 'https://www.cmegroup.com/education/courses/introduction-to-futures', kind: 'Free course' },
+                    { label: 'The Little Green Book (in our Getting Started guide)', href: '/resources?guide=getting-started-with-quant', kind: 'Interview book, for the probability side' },
+                    { label: 'Trading and Exchanges', href: 'https://academic.oup.com/book/52292', kind: 'Book, paid. Optional, the classic on how markets work' },
                 ],
             },
             {
                 title: 'Systems foundations: OS, architecture & networking',
                 type: 'Core',
-                description: 'This is the layer under everything you\'ll write. Read Operating Systems: Three Easy Pieces through Part 1 (Virtualization) and Part 2 (Concurrency). Then read Computer Systems: A Programmer\'s Perspective to see what the hardware actually does with your code. Finish with Computer Networking: A Top-Down Approach, chapters 1 to 5, and spend extra time on the transport layer and sockets.',
+                description: 'This is the layer under everything you\'ll write. Read Operating Systems: Three Easy Pieces through Part 1 (Virtualization) and Part 2 (Concurrency). Then read Computer Systems: A Programmer\'s Perspective to see what the hardware actually does with your code. Finish with Computer Networking: A Top-Down Approach, chapters 1 to 5, and spend extra time on the transport layer and sockets. How deep to go depends on your lane. Low-latency people should read all of it closely. For research tooling or data work, the concurrency part of OSTEP and the memory hierarchy chapter of CS:APP matter most, and you can skim the rest.',
                 learn: [
                     'Processes, scheduling, and virtual memory',
                     'Threads, locks, and the basics of memory ordering',
@@ -65,6 +86,12 @@ const paths = [
                     'Sockets, TCP versus UDP, and how reliable communication is built',
                 ],
                 outcome: 'You can explain what happens, all the way down through the OS and hardware, when two threads fight over a lock or a packet shows up on a socket.',
+                tools: [
+                    { name: 'gdb', text: 'Step through a crash and look at memory while the program is stopped.' },
+                    { name: 'perf', text: 'Find out where your program actually spends its time, instead of guessing.' },
+                    { name: 'strace', text: 'See which system calls a program makes, and which ones are slow.' },
+                    { name: 'Valgrind and the sanitizers (ASan, TSan)', text: 'Catch memory bugs and data races before they turn into weird crashes.' },
+                ],
                 courses: [
                     { code: 'CSE 230', name: 'Computer Organization and Assembly Language Programming', note: 'Assembly and how programs map onto the machine.' },
                     { code: 'CSE 330', name: 'Operating Systems', note: 'Processes, scheduling, memory, and concurrency.' },
@@ -76,12 +103,13 @@ const paths = [
                     { label: 'Computer Systems: A Programmer\'s Perspective', href: 'https://csapp.cs.cmu.edu/', kind: 'Book' },
                     { label: 'Computer Networking: Chapters 1-5', href: 'https://gaia.cs.umass.edu/kurose_ross/online_lectures.htm', kind: 'Lectures' },
                     { label: 'Beej\'s Guide to Network Programming', href: 'https://beej.us/guide/bgnet/', kind: 'Guide' },
+                    { label: 'Brendan Gregg: Linux Performance', href: 'https://www.brendangregg.com/linuxperf.html', kind: 'Guide to perf and other Linux tools' },
                 ],
             },
             {
                 title: 'Data & system design',
                 type: 'Core',
-                description: 'Learn how to design systems that move, store, and process a lot of data. Then use it on problems quant teams actually have: pulling in market data, storing time series, running an event-driven backtester, and tracking an order from start to finish. Start with Designing Data-Intensive Applications (2nd edition), and sketch the quant versions on paper as you read.',
+                description: 'Learn how to design systems that move, store, and process a lot of data. Then use it on problems quant teams actually have: pulling in market data, storing time series, running an event-driven backtester, and tracking an order from start to finish. Start with Designing Data-Intensive Applications (2nd edition), and sketch the quant versions on paper as you read. This stage matters most for the data and research tooling lanes. If you\'re going low-latency, a lighter read is fine.',
                 learn: [
                     'Data models, storage engines, and indexing',
                     'Replication, partitioning, and consistency',
@@ -101,9 +129,9 @@ const paths = [
             {
                 title: 'Build projects & find your specialty',
                 type: 'Applied',
-                description: 'Projects are how you figure out what you want to go deep on. Build complete systems from start to finish, contribute to code someone else wrote, and show you can work in a real codebase, not just a blank folder. Over time, go really deep on one or two areas and keep a broad base around them. Let your projects show what your specialty is.',
+                description: 'If you followed the earlier stages, you already have a small project going. Now finish it and make it something you\'d show an interviewer. Projects are also how you figure out what you want to go deep on. Build complete systems from start to finish, contribute to code someone else wrote, and show you can work in a real codebase, not just a blank folder. Over time, go really deep on one or two areas and keep a broad base around them. Let your projects show what your specialty is.',
                 learn: [
-                    'Pick projects that make you use what you learned in stages 2 to 4',
+                    'Pick projects that make you use what you learned in stages 2 to 5',
                     'Finish a full system with tests, docs, and a README',
                     'Read, review, and improve an existing codebase',
                     'Work the way teams do: issues, tests, pull requests, and code review',
@@ -129,10 +157,13 @@ const paths = [
             {
                 title: 'Interviews & entry strategy',
                 type: 'Career preparation',
-                description: 'Now turn your skills into something an interviewer can see. Interviews usually mix standard algorithm problems with topics from your lane: concurrency and memory, operating systems and networking, or data and system design. And if the direct route into quant is crowded, a strong engineering job next to it is a perfectly good next step.',
+                description: 'Now turn your skills into something an interviewer can see. The first round is often a timed online coding test. After that, interviews usually mix standard algorithm problems with topics from your lane: C++ and low-level questions, concurrency and memory, operating systems and networking, or data and system design. Some firms add a few probability or brain teaser questions even for developers, but not at trader depth. And if the direct route into quant is crowded, a strong engineering job next to it is a perfectly good next step.',
                 learn: [
                     'Algorithm patterns through LeetCode and Codeforces',
-                    'Lane-specific topics: C++ and concurrency, OS and networking, or data and system design',
+                    'Online assessments: timed coding tests, often the first filter. Practice with a timer running',
+                    'C++ and low-level questions: memory layout, move semantics, virtual dispatch, and why one version of the code is faster than another',
+                    'Lane-specific topics: concurrency, OS and networking, or data and system design',
+                    'A handful of probability and brain teaser questions, in case your firm asks them',
                     'Explain your thinking out loud and ask good clarifying questions',
                     'Walk through a project end to end: what you decided, the tradeoffs, and what went wrong',
                     'A GitHub profile and resume bullets that show real, finished work',
@@ -140,12 +171,14 @@ const paths = [
                 outcome: 'You can talk through any project on your resume for 20 minutes, and solve a medium algorithm problem while explaining your thinking out loud.',
                 courses: [
                     { code: 'CSE 310', name: 'Data Structures and Algorithms', note: 'The foundation for coding interviews.' },
-                    { code: 'CSE 494', name: 'Competitive Programming and Problem Solving', note: 'Prepares you for ICPC; offered in spring.' },
+                    { code: 'CSE 494', name: 'Competitive Programming and Problem Solving', note: 'Prepares you for ICPC.' },
                 ],
                 resources: [
                     { label: 'LeetCode problem set', href: 'https://leetcode.com/problemset/', kind: 'Practice' },
                     { label: 'Codeforces', href: 'https://codeforces.com/', kind: 'Practice' },
                     { label: 'MyntBit: Quant Developer track', href: 'https://myntbit.com/tracks/developer', kind: 'Interview practice, free tier' },
+                    { label: 'Daily C++ Interview', href: 'https://www.amazon.com/Daily-Interview-yourself-interview-question-ebook/dp/B0C31ZD7XP/', kind: 'C++ interview book' },
+                    { label: 'The Little Green Book (in our Getting Started guide)', href: '/resources?guide=getting-started-with-quant', kind: 'Interview book, for probability and brain teasers' },
                     { label: 'System Design Interview, Volume 1', href: 'https://www.amazon.com/dp/B08B3FWYBX', kind: 'Book' },
                     { label: 'System Design Interview, Volume 2', href: 'https://www.amazon.com/dp/B0CR977BQH', kind: 'Book' },
                     { label: 'Landing a quant internship', href: '/resources?guide=landing-a-quant-internship', kind: 'DevilQuant guide' },
@@ -293,6 +326,29 @@ const ResourceLink = ({ resource }) => {
         </li>
     );
 };
+
+// A callout: something to start now and keep doing while working through the stage.
+const Alongside = ({ text }) => (
+    <div className="mt-[24px] max-w-[60ch] border-[1.5px] border-chalk/60 bg-chalk/[0.06] p-[24px]">
+        <p className="font-hand text-[20px] leading-[24px] text-redpen">alongside this stage</p>
+        <p className="mt-[4px] text-[16px] leading-[26px] text-chalk">{text}</p>
+    </div>
+);
+
+// Practical tools that are nice to have, not required.
+const Tools = ({ tools }) => (
+    <section className="mt-[48px] border-t border-rule-major pt-[24px]">
+        <h3 className={subHeading}>Tools worth picking up</h3>
+        <p className="mt-[8px] max-w-[60ch] text-[15px] leading-[24px] text-pencil">Nice to have, not required for an offer. Using one of these to find a real bug or slowdown in your own project makes a good interview story.</p>
+        <ul className="mt-[12px] grid gap-[12px] sm:grid-cols-2">
+            {tools.map((tool) => (
+                <li key={tool.name} className="text-[16px] leading-[24px] text-chalk">
+                    <span className="font-medium">{tool.name}.</span> {tool.text}
+                </li>
+            ))}
+        </ul>
+    </section>
+);
 
 // A callout: what "done" looks like for this stage.
 const Outcome = ({ text }) => (
@@ -573,6 +629,7 @@ const Roadmap = () => {
                     ) : (
                         <>
                         {stage.outcome && <Outcome text={stage.outcome} />}
+                        {stage.alongside && <Alongside text={stage.alongside} />}
                         {stage.lanes && <Lanes lanes={stage.lanes} />}
 
                         <section className="mt-[48px] border-t border-rule-major pt-[24px]">
@@ -582,6 +639,7 @@ const Roadmap = () => {
                             {stage.showTShape && <TShapeGraph />}
                         </section>
 
+                        {stage.tools && <Tools tools={stage.tools} />}
                         {stage.courses && <Courses courses={stage.courses} />}
 
                         <section className="mt-[48px] border-t border-rule-major pt-[24px]">
