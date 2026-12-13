@@ -163,12 +163,49 @@ const paths = [
                     'Online assessments: timed coding tests, often the first filter. Practice with a timer running',
                     'C++ and low-level questions: memory layout, move semantics, virtual dispatch, and why one version of the code is faster than another',
                     'Lane-specific topics: concurrency, OS and networking, or data and system design',
+                    'Trading system design: order books, market data handlers, and order gateways (practice prompts below)',
                     'A handful of probability and brain teaser questions, in case your firm asks them',
                     'Explain your thinking out loud and ask good clarifying questions',
                     'Walk through a project end to end: what you decided, the tradeoffs, and what went wrong',
                     'A GitHub profile and resume bullets that show real, finished work',
                 ],
                 outcome: 'You can talk through any project on your resume for 20 minutes, and solve a medium algorithm problem while explaining your thinking out loud.',
+                designPrompts: {
+                    intro: 'Trading firms mostly skip the usual big-tech questions like "design a URL shortener." Their design questions tend to be about trading systems, where latency, getting the order of events right, and recovering from failures matter more than serving millions of users. Expect less of this as an intern or new grad: design rounds count most for experienced hires, and for students they often show up as "build this" inside a coding round, like implementing an order book. Practice the first two prompts no matter what. They come up the most.',
+                    note: 'We wrote these practice prompts based on the kinds of questions candidates report from quant firms. They aren\'t real questions from any firm. Try each one out loud for 20 to 30 minutes before you open the hints.',
+                    items: [
+                        {
+                            title: 'An order book for one stock',
+                            prompt: 'Design an in-memory order book that supports adding, canceling, and modifying orders, matches incoming orders, and always knows the best bid and best ask.',
+                            points: ['Price-time priority: best price first, then whoever got there first', 'A sorted structure of price levels, with a first-in-first-out queue of orders at each level', 'A lookup from order ID to order, so a cancel doesn\'t have to search the book', 'What each operation costs, and which ones have to be fastest', 'Why most real matching engines run on a single thread'],
+                        },
+                        {
+                            title: 'A market data feed handler',
+                            prompt: 'An exchange sends market data over UDP multicast. Design the component that reads it, builds the order book, and passes updates to the trading strategies.',
+                            points: ['Sequence numbers, and how you notice a missed message', 'Recovering from a gap: what the exchange offers (a snapshot or a resend), and what you do while you wait', 'What the strategies should see during a gap: stale data, a halt, or a warning', 'Keeping memory allocation and locks off the hot path', 'Making sure one slow strategy can\'t slow down everyone else'],
+                        },
+                        {
+                            title: 'One feed from many exchanges',
+                            prompt: 'You get market data from several exchanges, each in its own format. Design a service that turns it all into one internal format the rest of the firm can use.',
+                            points: ['Mapping each exchange\'s symbols and fields onto one internal format', 'Whose timestamps you trust, and how clocks are kept in sync', 'What "in order" means when events come from different places', 'Adding a new exchange without touching the rest of the system'],
+                        },
+                        {
+                            title: 'An order gateway with risk checks',
+                            prompt: 'Strategies send orders through a gateway to the exchange. Design the gateway, including checks that stop a bad order from going out.',
+                            points: ['Pre-trade checks like position limits, order size, and price sanity, and what they cost in latency', 'An order that times out: did it reach the exchange or not? Using a client order ID so a resend doesn\'t become a second order', 'A kill switch that stops everything quickly', 'Logging every order so you can rebuild what happened later'],
+                        },
+                        {
+                            title: 'Storing and replaying market data',
+                            prompt: 'Researchers want every market data update from a trading day stored, and want to replay any day exactly as it happened. Design it.',
+                            points: ['Append-only storage, and how big a day of data gets', 'Formats that compress well and are fast to scan', 'Replaying in exactly the same order every time, so backtests are repeatable', 'How researchers ask for "this stock, this hour" without reading the whole day'],
+                        },
+                        {
+                            title: 'Finding a latency problem',
+                            prompt: 'After a release, the slowest 1% of orders got much slower, while the average barely moved. How do you find out why?',
+                            points: ['Measure before guessing, and look at percentiles, not averages', 'What changed in the release, and how you\'d test whether it\'s the cause', 'Usual suspects: memory allocation, lock contention, cache misses, context switches, logging, the network', 'Which tools you\'d use (perf, for example), and in what order'],
+                        },
+                    ],
+                },
                 courses: [
                     { code: 'CSE 310', name: 'Data Structures and Algorithms', note: 'The foundation for coding interviews.' },
                     { code: 'CSE 494', name: 'Competitive Programming and Problem Solving', note: 'Prepares you for ICPC.' },
@@ -179,8 +216,9 @@ const paths = [
                     { label: 'MyntBit: Quant Developer track', href: 'https://myntbit.com/tracks/developer', kind: 'Interview practice, free tier' },
                     { label: 'Daily C++ Interview', href: 'https://www.amazon.com/Daily-Interview-yourself-interview-question-ebook/dp/B0C31ZD7XP/', kind: 'C++ interview book' },
                     { label: 'The Little Green Book (in our Getting Started guide)', href: '/resources?guide=getting-started-with-quant', kind: 'Interview book, for probability and brain teasers' },
-                    { label: 'System Design Interview, Volume 1', href: 'https://www.amazon.com/dp/B08B3FWYBX', kind: 'Book' },
-                    { label: 'System Design Interview, Volume 2', href: 'https://www.amazon.com/dp/B0CR977BQH', kind: 'Book' },
+                    { label: 'System Design Interview, Volume 1', href: 'https://www.amazon.com/dp/B08B3FWYBX', kind: 'Book. Big-tech examples, good for the basics but not trading systems' },
+                    { label: 'System Design Interview, Volume 2', href: 'https://www.amazon.com/dp/B0CR977BQH', kind: 'Book. Big-tech examples, good for the basics but not trading systems' },
+                    { label: 'Citadel Securities: Engineering interview process', href: 'https://www.citadelsecurities.com/careers/career-perspectives/our-engineering-interview-process/', kind: 'Firm page. How one firm runs its design and coding stages' },
                     { label: 'Landing a quant internship', href: '/resources?guide=landing-a-quant-internship', kind: 'DevilQuant guide' },
                     { label: 'Publishing your code and walking through projects', href: '/resources?guide=getting-started-with-projects', kind: 'DevilQuant guide' },
                 ],
@@ -326,6 +364,34 @@ const ResourceLink = ({ resource }) => {
         </li>
     );
 };
+
+// Practice design prompts, each with hints hidden until the reader opens them.
+const DesignPrompts = ({ prompts }) => (
+    <section className="mt-[48px] border-t border-rule-major pt-[24px]">
+        <h3 className={subHeading}>Practice: trading system design</h3>
+        <p className="mt-[8px] max-w-[60ch] text-[16px] leading-[26px] text-chalk">{prompts.intro}</p>
+        <p className="mt-[8px] max-w-[60ch] text-[14px] leading-[24px] text-pencil">{prompts.note}</p>
+        <ol className="mt-[24px] grid gap-[24px]">
+            {prompts.items.map((item, index) => (
+                <li key={item.title} className="bg-pad p-[24px] shadow-[inset_0_0_0_1px_var(--color-rule-major)]">
+                    <p className="text-[16px] leading-[24px] font-medium text-chalk">{index + 1}. {item.title}</p>
+                    <p className="mt-[8px] text-[16px] leading-[26px] text-chalk">{item.prompt}</p>
+                    <details className="mt-[12px]">
+                        <summary className="cursor-pointer text-[15px] leading-[24px] font-medium text-chalk">Things a strong answer brings up</summary>
+                        <ul className="mt-[8px] grid gap-[8px]">
+                            {item.points.map((point) => (
+                                <li key={point} className="flex gap-[12px] text-[15px] leading-[24px] text-chalk">
+                                    <Tick />
+                                    <span>{point}</span>
+                                </li>
+                            ))}
+                        </ul>
+                    </details>
+                </li>
+            ))}
+        </ol>
+    </section>
+);
 
 // A callout: something to start now and keep doing while working through the stage.
 const Alongside = ({ text }) => (
@@ -639,6 +705,7 @@ const Roadmap = () => {
                             {stage.showTShape && <TShapeGraph />}
                         </section>
 
+                        {stage.designPrompts && <DesignPrompts prompts={stage.designPrompts} />}
                         {stage.tools && <Tools tools={stage.tools} />}
                         {stage.courses && <Courses courses={stage.courses} />}
 
