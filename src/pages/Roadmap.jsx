@@ -32,7 +32,7 @@ const paths = [
             {
                 title: 'Language depth',
                 type: 'Foundation',
-                description: 'Don\'t try to learn Python and C++ at the same time. Pick the one that fits your lane and get really good at it, past the syntax and into how it actually works. You\'ll pick up the other one later. Most experienced quant devs end up using both.',
+                description: 'Python and C++ are the safe bets. Between them they cover most quant dev postings: C++ for the fast, low-level systems, and Python for research and data work. They aren\'t the only languages in the industry, though. Jane Street writes almost everything in OCaml, and you\'ll see others, like Java or Rust, in some postings. You don\'t need to learn a firm\'s language before you apply. Jane Street, for one, says most of its engineers joined with little or no OCaml experience. What firms care about is that you know one language really well. So don\'t try to learn Python and C++ at the same time. Pick the one that fits your lane and get really good at it, past the syntax and into how it actually works. If you already know another language deeply, like Java, that depth carries over. You\'ll pick up a second language later. Most experienced quant devs end up using more than one.',
                 learn: [
                     'Python: the data model, iterators and generators, typing, packaging, profiling, and NumPy/pandas fundamentals',
                     'C++: modern C++ (17/20), ownership and RAII, move semantics, templates, the STL and its complexity guarantees, CMake builds, and debugging with sanitizers',
@@ -52,6 +52,7 @@ const paths = [
                     { label: 'Python for Finance', href: 'https://www.amazon.com/dp/1491945281', kind: 'Python book, on a Citadel Securities reading list' },
                     { label: 'learncpp.com', href: 'https://www.learncpp.com/', kind: 'C++ tutorial' },
                     { label: 'A Tour of C++', href: 'https://www.stroustrup.com/tour2.html', kind: 'C++ book' },
+                    { label: 'Jane Street: Preparing for a Software Engineering interview', href: 'https://janestreet.com/preparing-for-a-software-engineering-interview', kind: 'Firm guide. One of its tips is "know your language"' },
                     { label: 'Effective C++', href: 'https://www.oreilly.com/library/view/effective-c-3rd/0321334876/', kind: 'C++ book. Some of it predates modern C++, but the core ideas still hold up' },
                 ],
             },
