@@ -63,14 +63,13 @@ const paths = [
                 learn: [
                     'How a limit order book works: bids, asks, the spread, and how orders match by price and then by time',
                     'Order types (limit, market, cancel, modify) and the life of an order from send to fill to position',
-                    'What market data looks like: top of book versus full depth, and how an exchange feed like Nasdaq ITCH encodes add, execute, and cancel messages',
+                    'What market data looks like: top of book versus full depth, and the kinds of messages an exchange feed sends (new order, execution, cancel)',
                     'Enough vocabulary to follow the desk: stocks, futures, and what a call and a put are. Pricing theory is optional',
                     'Basic probability and expected value, at the level of interview brain teasers',
                 ],
-                outcome: 'You can explain how an order book matches a trade, sketch the classes for one, and read an exchange feed spec without getting lost.',
+                outcome: 'You can explain how an order book matches a trade, sketch the classes for one, and explain what a market data feed is telling you.',
                 alongside: 'Start a small project now, even a toy order book in your language. You\'ll grow it into a real project in the Build projects stage.',
                 resources: [
-                    { label: 'Nasdaq TotalView-ITCH 5.0 specification', href: 'https://www.nasdaqtrader.com/content/technicalsupport/specifications/dataproducts/NQTVITCHspecification.pdf', kind: 'Exchange feed spec, free PDF. A real market data format to parse' },
                     { label: 'CME Group: Introduction to Futures', href: 'https://www.cmegroup.com/education/courses/introduction-to-futures', kind: 'Free course' },
                     { label: 'The Little Green Book (in our Getting Started guide)', href: '/resources?guide=getting-started-with-quant', kind: 'Interview book, for the probability side' },
                     { label: 'Trading and Exchanges', href: 'https://academic.oup.com/book/52292', kind: 'Book, paid. Optional, the classic on how markets work' },
