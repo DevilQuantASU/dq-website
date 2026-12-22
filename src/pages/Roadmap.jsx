@@ -49,7 +49,7 @@ const paths = [
                 resources: [
                     { label: 'Fluent Python', href: 'https://www.oreilly.com/library/view/fluent-python-2nd/9781492056348/', kind: 'Python book' },
                     { label: 'NumPy user guide', href: 'https://numpy.org/doc/stable/user/index.html', kind: 'Python docs' },
-                    { label: 'Python for Finance', href: 'https://www.amazon.com/dp/1491945281', kind: 'Python book, on a Citadel Securities reading list' },
+                    { label: 'Python for Finance, 2nd Edition', href: 'https://www.oreilly.com/library/view/python-for-finance/9781492024323/', kind: 'Python book, on a Citadel Securities reading list' },
                     { label: 'learncpp.com', href: 'https://www.learncpp.com/', kind: 'C++ tutorial' },
                     { label: 'A Tour of C++', href: 'https://www.stroustrup.com/tour2.html', kind: 'C++ book' },
                     { label: 'Jane Street: Preparing for a Software Engineering interview', href: 'https://janestreet.com/preparing-for-a-software-engineering-interview', kind: 'Firm guide. One of its tips is "know your language"' },
@@ -292,7 +292,6 @@ const paths = [
 const resourceLinks = {
     'Work through probability exercises': 'https://seeing-theory.brown.edu/basic-probability/index.html',
     'Simulate a simple strategy': '/resources?guide=monte-carlo-simulator',
-    'Read an exchange specification': 'https://www.sec.gov/answers/orderbystock.htm',
     'Observe a live order book': '/resources?guide=getting-started-with-quant',
     'Create a risk dashboard': '/resources?guide=portfolio-optimizer',
     'Stress test a portfolio': '/resources?guide=portfolio-optimizer',
@@ -616,7 +615,9 @@ const Roadmap = () => {
                     Roadmap
                 </h1>
                 <p className="mt-[24px] max-w-[60ch] text-[17px] leading-[28px] text-pencil">
-                    Pick a path and work through it one stage at a time, from foundations to interviews.
+                    {openPaths.length > 1
+                        ? 'Pick a path and work through it one stage at a time, from foundations to interviews.'
+                        : `Start with the ${activePath.title} path and work through it one stage at a time, from foundations to interviews. More paths are on the way.`}
                 </p>
             </header>
 

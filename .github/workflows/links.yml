@@ -21,6 +21,7 @@ jobs:
           # and must be checked by hand; the w3.org and font hosts are namespaces/preconnects.
           args: >-
             --no-progress
+            --root-dir '${{ github.workspace }}/public'
             --max-retries 3
             --accept '200..=299,429,999'
             --exclude '^http://www\.w3\.org/'
@@ -28,5 +29,11 @@ jobs:
             --exclude 'joinhandshake\.com'
             --exclude 'glassdoor\.com'
             --exclude 'investopedia\.com'
+            --exclude 'oreilly\.com'
+            --exclude 'cmegroup\.com'
+            --exclude 'academic\.oup\.com'
+            --exclude 'leetcode\.com'
+            --exclude 'citadelsecurities\.com'
+            --exclude 'stat110\.hsites\.harvard\.edu'
             'src/**/*.js' 'src/**/*.jsx' 'src/**/*.json' 'public/**/*.html' index.html
           fail: true

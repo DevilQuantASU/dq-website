@@ -147,10 +147,10 @@ const resources = {
         note: 'We checked the homepage. There\'s a trader track too, but we haven\'t opened that page.',
     },
     pyFinance: {
-        title: 'Python for Finance (1st edition)', provider: 'Yves Hilpisch, O\'Reilly', url: 'https://www.amazon.com/dp/1491945281',
+        title: 'Python for Finance, 2nd Edition', provider: 'Yves Hilpisch, O\'Reilly', url: 'https://www.oreilly.com/library/view/python-for-finance/9781492024323/',
         format: 'Book', access: 'Paid', difficulty: 'Intermediate',
         skills: ['Python', 'Data analysis'], verified: 'unverified', checked: CHECKED,
-        note: 'Club members say Citadel recommends this book, but we haven\'t been able to confirm that. You don\'t need it, and there may be a newer edition.',
+        note: 'Club members say Citadel recommends this book, but we haven\'t been able to confirm that. You don\'t need it.',
     },
     greenBook: {
         title: 'A Practical Guide to Quantitative Finance Interviews (the "Little Green Book")', provider: 'Xinfeng Zhou. Linked through our Getting Started with Quant guide', url: '/resources?guide=getting-started-with-quant',
